@@ -1,0 +1,309 @@
+           try
+            {
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create((demo) ? "https://www.rakuten-sec.co.jp/web/fx/login.html" : "https://www.rakuten-sec.co.jp/web/fx/login.html");
+                req.Method = "GET";
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+                WebHeaderCollection col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = (demo) ? "www.rakuten-sec.co.jp" : "www.rakuten-sec.co.jp";
+                req.Referer = (demo) ? "https://www.rakuten-sec.co.jp/web/fx/?l-id=product-nav_fx" : "https://www.rakuten-sec.co.jp/web/fx/?l-id=product-nav_fx";
+                req.CookieContainer = cookies;
+                HttpWebResponse res = (HttpWebResponse)req.GetResponse();
+
+                log.Debug("res:" + res.StatusDescription);
+
+                req = (HttpWebRequest)WebRequest.Create((demo) ? "https://fx.rakuten-sec.co.jp/web/webMainLogin.action" : "https://fx.rakuten-sec.co.jp/web/webMainLogin.action");
+                req.Method = "POST";
+
+                string param = "";
+                var dic = new Dictionary<string, string>();
+                dic["loginId"] = id;
+                dic["password"] = pass;
+                System.Random r = new System.Random(1000);
+                dic["x"] = r.Next(2, 148).ToString();
+                dic["y"] = r.Next(2, 30).ToString();
+
+                foreach (string key in dic.Keys)
+                    param += String.Format("{0}={1}&", key, dic[key]);
+
+                byte[] data = Encoding.ASCII.GetBytes(param);
+
+
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = (demo) ? "fx.rakuten-sec.co.jp" : "fx.rakuten-sec.co.jp";
+                req.Referer = (demo) ? "https://www.rakuten-sec.co.jp/web/fx/login.html" : "https://www.rakuten-sec.co.jp/web/fx/login.html";
+                req.CookieContainer = cookies;
+                req.ContentLength = data.Length;
+
+                using (Stream reqStream = req.GetRequestStream())
+                    reqStream.Write(data, 0, data.Length);
+
+                res = (HttpWebResponse)req.GetResponse();
+
+                req = (HttpWebRequest)WebRequest.Create((demo) ? "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key" : "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key");
+                req.Method = "POST";
+                req.Accept = "*/*";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+                req.ContentLength = 0;
+
+                string ssokey = "";
+                using (res = (HttpWebResponse)req.GetResponse())
+                {
+
+                    string text = "";
+                    using (Stream resStream = res.GetResponseStream())
+                    using (var reader = new StreamReader(resStream, Encoding.GetEncoding("UTF-8")))
+                        text += reader.ReadToEnd();
+                    string s = text.Replace("\"", "");
+                    s = s.Replace("}", "");
+                    ssokey = s.Substring(s.IndexOf("ssoKey:") + 7);
+                    /*MatchCollection rg = Regex.Matches(s, ".*ssoKey:([0-9A-Z]*)");
+                    try
+                    {
+                        Match m = rg[1];
+                        ssokey = m.Value;
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.WriteLine("Result matcth Error:" + e.Message);
+                    } */
+
+                }
+
+                req = (HttpWebRequest)WebRequest.Create("https://fx.rakuten-sec.co.jp/api/APIAuthenticateSSOKey?ssokey=" + ssokey);
+                req.Method = "GET";
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+
+                using (res = (HttpWebResponse)req.GetResponse())
+                {
+                    log.Debug("res:" + res.StatusDescription);
+
+                    string text = "";
+                    using (Stream resStream = res.GetResponseStream())
+                    using (var reader = new StreamReader(resStream, Encoding.GetEncoding("Shift_JIS")))
+                        text += reader.ReadToEnd() + "\r\n";
+
+                    string url = (demo) ? "https://fx.rakuten-sec.co.jp/web/" : "https://fx.rakuten-sec.co.jp/web/";
+
+                    CookieCollection cc2 = cookies.GetCookies(new Uri(url));
+                    foreach (System.Net.Cookie cookie in cc2)
+                    {
+                        string cn = (demo) ? "JSESSIONID" : "JSESSIONID";
+                        if (cookie.Name == cn)
+                        {
+                            logined = true;
+                            log.Debug("Found JSESSIONID:" + cookie.Value);
+
+                            break;
+                        }
+                    }
+
+                }
+            }
+            catch (Exception e)
+            {
+                log.Error("LOg off error:" + e.Message);
+
+            }
+            log.Debug("End");
+            if (logined)
+            {
+                //heartbeatTimer = new System.Threading.Timer(heartbeatProc, null, 0, 500);
+
+            }
+            return (logined) ? null : ""; 
+
+
+
+
+
+            try
+            {
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create((demo) ? "https://www.rakuten-sec.co.jp/web/fx/login.html" : "https://www.rakuten-sec.co.jp/web/fx/login.html");
+                req.Method = "GET";
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+                WebHeaderCollection col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = (demo) ? "www.rakuten-sec.co.jp" : "www.rakuten-sec.co.jp";
+                req.Referer = (demo) ? "https://www.rakuten-sec.co.jp/web/fx/?l-id=product-nav_fx" : "https://www.rakuten-sec.co.jp/web/fx/?l-id=product-nav_fx";
+                req.CookieContainer = cookies;
+                HttpWebResponse res = (HttpWebResponse)req.GetResponse();
+
+                log.Debug("res:" + res.StatusDescription);
+
+                req = (HttpWebRequest)WebRequest.Create((demo) ? "https://fx.rakuten-sec.co.jp/web/webMainLogin.action" : "https://fx.rakuten-sec.co.jp/web/webMainLogin.action");
+                req.Method = "POST";
+
+                string param = "";
+                var dic = new Dictionary<string, string>();
+                dic["loginId"] = id;
+                dic["password"] = pass;
+                System.Random r = new System.Random(1000);
+                dic["x"] = r.Next(2, 148).ToString();
+                dic["y"] = r.Next(2, 30).ToString();
+
+                foreach (string key in dic.Keys)
+                    param += String.Format("{0}={1}&", key, dic[key]);
+
+                byte[] data = Encoding.ASCII.GetBytes(param);
+
+
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = (demo) ? "fx.rakuten-sec.co.jp" : "fx.rakuten-sec.co.jp";
+                req.Referer = (demo) ? "https://www.rakuten-sec.co.jp/web/fx/login.html" : "https://www.rakuten-sec.co.jp/web/fx/login.html";
+                req.CookieContainer = cookies;
+                req.ContentLength = data.Length;
+
+                using (Stream reqStream = req.GetRequestStream())
+                    reqStream.Write(data, 0, data.Length);
+
+                res = (HttpWebResponse)req.GetResponse();
+
+                req = (HttpWebRequest)WebRequest.Create((demo) ? "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key" : "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key");
+                req.Method = "POST";
+                req.Accept = "*/*";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+                req.ContentLength = 0;
+
+                string ssokey = "";
+                using (res = (HttpWebResponse)req.GetResponse())
+                {
+
+                    string text = "";
+                    using (Stream resStream = res.GetResponseStream())
+                    using (var reader = new StreamReader(resStream, Encoding.GetEncoding("UTF-8")))
+                        text += reader.ReadToEnd();
+                    string s = text.Replace("\"", "");
+                    s = s.Replace("}", "");
+                    ssokey = s.Substring(s.IndexOf("ssoKey:") + 7);
+                    /*MatchCollection rg = Regex.Matches(s, ".*ssoKey:([0-9A-Z]*)");
+                    try
+                    {
+                        Match m = rg[1];
+                        ssokey = m.Value;
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.WriteLine("Result matcth Error:" + e.Message);
+                    } */
+
+                }
+
+                req = (HttpWebRequest)WebRequest.Create("https://fx.rakuten-sec.co.jp/api/APIAuthenticateSSOKey?ssokey=" + ssokey);
+                req.Method = "GET";
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+
+                //res = (HttpWebResponse)req.GetResponse();
+
+
+                string guid = Guid.NewGuid().ToString().ToUpper();
+                guid= guid.Replace("{", "");
+                guid = guid.Replace("}", "");
+
+                cookies.Add(new Uri("https://fx.rakuten-sec.co.jp/"), new System.Net.Cookie("FXWSESSION", guid));
+
+                //req = (HttpWebRequest)WebRequest.Create("https://fx.rakuten-sec.co.jp/api/APIGetFourPriceToday");
+                //req.Method = "GET";
+                ///req.Accept = "*/*";
+                //req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                //col = req.Headers;
+                //col.Add("Accept-Encoding", "gzip, deflate, br");
+                //col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                //req.Host = "fx.rakuten-sec.co.jp";
+                //req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                //req.CookieContainer = cookies;
+                
+                using (res = (HttpWebResponse)req.GetResponse())
+                {
+                    log.Debug("res:" + res.StatusDescription);
+
+                    string text = "";
+                    using (Stream resStream = res.GetResponseStream())
+                    using (var reader = new StreamReader(resStream, Encoding.GetEncoding("Shift_JIS")))
+                        text += reader.ReadToEnd() + "\r\n";
+
+                    string url = (demo) ? "https://fx.rakuten-sec.co.jp/web/" : "https://fx.rakuten-sec.co.jp/web/";
+
+                    CookieCollection cc2 = cookies.GetCookies(new Uri(url));
+                    foreach (System.Net.Cookie cookie in cc2)
+                    {
+                        string cn = (demo) ? "JSESSIONID" : "JSESSIONID";
+                        if (cookie.Name == cn)
+                        {
+                            logined = true;
+                            log.Debug("Found JSESSIONID:" + cookie.Value);
+
+                            break;
+                        }
+                    }
+
+                }
+            }
+            catch (Exception e)
+            {
+                log.Error("LOg off error:" + e.Message);
+
+            }
+            log.Debug("End");
+            if (logined)
+            {
+                //heartbeatTimer = new System.Threading.Timer(heartbeatProc, null, 0, 500);
+
+            }
+            return (logined) ? null : ""; 
+

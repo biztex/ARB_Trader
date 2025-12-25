@@ -1,0 +1,170 @@
+HTTP Toolkit logo
+Get Pro
+Give feedback
+39
+requests
+
+
+
+
+
+Method
+Status
+Source
+Host
+Path and query
+WebSocket GET
+METHOD: GET
+URL
+wss://gx.fxtf.jp/8002/ws
+HEADERS
+accept-encoding:
+gzip
+connection:
+Upgrade
+host:
+gx.fxtf.jp
+origin:
+https://gx.fxtf.jp
+sec-websocket-key:
+pRfAaGpc4paTlBbxZ4YO4g==
+sec-websocket-version:
+13
+upgrade:
+websocket
+user-agent:
+okhttp/3.12.1
+101
+STATUS: 101 Switching Protocols
+HEADERS
+connection:
+Upgrade
+sec-websocket-accept:
+xj6RKfwGW2n2RlthaHcxXdfLzBI=
+upgrade:
+websocket
+
+
+58 messages
+{"cmd":3,"seq":1}
+17 bytes
+{"cmd":1,"seq":2,"data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2MiOiIiLCJhcHAiOiIxIiwiY2x0IjoyLCJjbHYiOiIxLjIuMTQiLCJleHAiOjE2NzEwNzExMDcsImlwIjoiNjAuMTE3LjE4NC4yMzcsIDEwLjIuMTguODMiLCJpc
+382 bytes
+{"cmd":3,"seq":1,"code":200,"status":"OK","data":{"ts":"1671071047519"} }
+73 bytes
+{"cmd":1,"seq":2,"code":200,"status":"OK","data":{"sid":"fe6efa13-df53-4639-8490-d02f645178e3","sdt":"1671071047519"} }
+119 bytes
+{"cmd":305,"seq":3,"data":{}}
+29 bytes
+{"cmd":305,"seq":3,"code":200,"status":"OK","followingMsgs":true,"data":{} }
+76 bytes
+{"cmd":98, "code":200, "data":{"cmd":"305","seq":"3"} }
+55 bytes
+{"cmd":360, "code":200, "data":{"id":"38254","appId":"1","accountNo":"60152410","accountGroupId":"1","tradeType":"1","currency":"JPY","exponent":"0","marginCallLevel":"10000","stopoutMarginLevel":"500
+246 bytes
+{"cmd":360, "code":200, "data":{"id":"38255","appId":"1","accountNo":"60152412","accountGroupId":"37","tradeType":"1","currency":"JPY","exponent":"0","marginCallLevel":"10000","stopoutMarginLevel":"50
+247 bytes
+{"cmd":99, "code":200, "data":{"cmd":"305","seq":"3"} }
+55 bytes
+{"cmd":306,"seq":4,"data":{"accountId":"38254","activeonly":"noexpired"}}
+73 bytes
+{"cmd":306,"seq":4,"code":200,"status":"OK","followingMsgs":true,"data":{} }
+76 bytes
+{"cmd":98, "code":200, "data":{"cmd":"306","seq":"4"} }
+55 bytes
+{"cmd":352, "code":200, "data":{"id":"27","appId":"1","tradeType":"1","displayName":"AUD\/CAD","code":"AUDCAD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"AUDCAD","tradeStatu
+748 bytes
+{"cmd":352, "code":200, "data":{"id":"21","appId":"1","tradeType":"1","displayName":"AUD\/CHF","code":"AUDCHF","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"AUDCHF","tradeStatu
+749 bytes
+{"cmd":352, "code":200, "data":{"id":"5","appId":"1","tradeType":"1","displayName":"AUD\/JPY","code":"AUDJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"AUDJPY","tradeStatus
+745 bytes
+{"cmd":352, "code":200, "data":{"id":"18","appId":"1","tradeType":"1","displayName":"AUD\/NZD","code":"AUDNZD","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"AUDNZD","tradeS
+756 bytes
+{"cmd":352, "code":200, "data":{"id":"25","appId":"1","tradeType":"1","displayName":"AUD\/USD","code":"AUDUSD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"AUDUSD","tradeStatu
+746 bytes
+{"cmd":352, "code":200, "data":{"id":"15","appId":"1","tradeType":"1","displayName":"CAD\/JPY","code":"CADJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"CADJPY","tradeStatu
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"10","appId":"1","tradeType":"1","displayName":"CHF\/JPY","code":"CHFJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"CHFJPY","tradeStatu
+747 bytes
+{"cmd":352, "code":200, "data":{"id":"14","appId":"1","tradeType":"1","displayName":"EUR\/AUD","code":"EURAUD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURAUD","tradeStatu
+749 bytes
+{"cmd":352, "code":200, "data":{"id":"22","appId":"1","tradeType":"1","displayName":"EUR\/CAD","code":"EURCAD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURCAD","tradeStatu
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"23","appId":"1","tradeType":"1","displayName":"EUR\/CHF","code":"EURCHF","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURCHF","tradeStatu
+742 bytes
+{"cmd":352, "code":200, "data":{"id":"12","appId":"1","tradeType":"1","displayName":"EUR\/GBP","code":"EURGBP","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURGBP","tradeStatu
+749 bytes
+{"cmd":352, "code":200, "data":{"id":"2","appId":"1","tradeType":"1","displayName":"EUR\/JPY","code":"EURJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURJPY","tradeStatus
+745 bytes
+{"cmd":352, "code":200, "data":{"id":"19","appId":"1","tradeType":"1","displayName":"EUR\/NZD","code":"EURNZD","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"EURNZD","tradeS
+758 bytes
+{"cmd":352, "code":200, "data":{"id":"3","appId":"1","tradeType":"1","displayName":"EUR\/USD","code":"EURUSD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"EURUSD","tradeStatus
+746 bytes
+{"cmd":352, "code":200, "data":{"id":"17","appId":"1","tradeType":"1","displayName":"GBP\/AUD","code":"GBPAUD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"GBPAUD","tradeStatu
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"20","appId":"1","tradeType":"1","displayName":"GBP\/CAD","code":"GBPCAD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"GBPCAD","tradeStatu
+748 bytes
+{"cmd":352, "code":200, "data":{"id":"26","appId":"1","tradeType":"1","displayName":"GBP\/CHF","code":"GBPCHF","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"GBPCHF","tradeStatu
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"4","appId":"1","tradeType":"1","displayName":"GBP\/JPY","code":"GBPJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"GBPJPY","tradeStatus
+746 bytes
+{"cmd":352, "code":200, "data":{"id":"24","appId":"1","tradeType":"1","displayName":"GBP\/NZD","code":"GBPNZD","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"GBPNZD","tradeS
+756 bytes
+{"cmd":352, "code":200, "data":{"id":"7","appId":"1","tradeType":"1","displayName":"GBP\/USD","code":"GBPUSD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"GBPUSD","tradeStatus
+744 bytes
+{"cmd":352, "code":200, "data":{"id":"30","appId":"1","tradeType":"1","displayName":"MXN\/JPY","code":"MXNJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"MXNJPY","tradeStatu
+748 bytes
+{"cmd":352, "code":200, "data":{"id":"29","appId":"1","tradeType":"1","displayName":"NZD\/CAD","code":"NZDCAD","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"NZDCAD","tradeS
+758 bytes
+{"cmd":352, "code":200, "data":{"id":"28","appId":"1","tradeType":"1","displayName":"NZD\/CHF","code":"NZDCHF","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"NZDCHF","tradeS
+758 bytes
+{"cmd":352, "code":200, "data":{"id":"8","appId":"1","tradeType":"1","displayName":"NZD\/JPY","code":"NZDJPY","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"NZDJPY","tradeSt
+755 bytes
+{"cmd":352, "code":200, "data":{"id":"13","appId":"1","tradeType":"1","displayName":"NZD\/USD","code":"NZDUSD","tradableSymbolCategoryCode":"FX_NZD","dataVenderAppId":"1","symbolCode":"NZDUSD","tradeS
+758 bytes
+{"cmd":352, "code":200, "data":{"id":"31","appId":"1","tradeType":"1","displayName":"TRY\/JPY","code":"TRYJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"TRYJPY","tradeStatu
+732 bytes
+{"cmd":352, "code":200, "data":{"id":"16","appId":"1","tradeType":"1","displayName":"USD\/CAD","code":"USDCAD","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"USDCAD","tradeStatu
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"11","appId":"1","tradeType":"1","displayName":"USD\/CHF","code":"USDCHF","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"USDCHF","tradeStatu
+749 bytes
+{"cmd":352, "code":200, "data":{"id":"1","appId":"1","tradeType":"1","displayName":"USD\/JPY","code":"USDJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"USDJPY","tradeStatus
+750 bytes
+{"cmd":352, "code":200, "data":{"id":"9","appId":"1","tradeType":"1","displayName":"ZAR\/JPY","code":"ZARJPY","tradableSymbolCategoryCode":"FX","dataVenderAppId":"1","symbolCode":"ZARJPY","tradeStatus
+745 bytes
+{"cmd":359, "code":200, "data":{"id":"4","appId":"1","code":"AUDJPY_EX","dataVenderAppId":"1","symbolCode":"AUDJPY","askSpread":"0","bidSpread":"0","num":"4","point":"-3","pip":"-2","baseCurrency":"AU
+282 bytes
+{"cmd":359, "code":200, "data":{"id":"5","appId":"1","code":"CADJPY_EX","dataVenderAppId":"1","symbolCode":"CADJPY","askSpread":"0","bidSpread":"0","num":"15","point":"-3","pip":"-2","baseCurrency":"C
+283 bytes
+{"cmd":359, "code":200, "data":{"id":"7","appId":"1","code":"CHFJPY_EX","dataVenderAppId":"1","symbolCode":"CHFJPY","askSpread":"0","bidSpread":"0","num":"10","point":"-3","pip":"-2","baseCurrency":"C
+283 bytes
+{"cmd":359, "code":200, "data":{"id":"3","appId":"1","code":"GBPJPY_EX","dataVenderAppId":"1","symbolCode":"GBPJPY","askSpread":"0","bidSpread":"0","num":"5","point":"-3","pip":"-2","baseCurrency":"GB
+282 bytes
+{"cmd":359, "code":200, "data":{"id":"6","appId":"1","code":"NZDJPY_EX","dataVenderAppId":"1","symbolCode":"NZDJPY","askSpread":"0","bidSpread":"0","num":"8","point":"-3","pip":"-2","baseCurrency":"NZ
+282 bytes
+{"cmd":359, "code":200, "data":{"id":"1","appId":"1","code":"USDJPY_EX","dataVenderAppId":"1","symbolCode":"USDJPY","askSpread":"0","bidSpread":"0","num":"1","point":"-3","pip":"-2","baseCurrency":"US
+282 bytes
+{"cmd":99, "code":200, "data":{"cmd":"306","seq":"4"} }
+55 bytes
+{"cmd":3,"seq":5}
+17 bytes
+{"cmd":3,"seq":5,"code":200,"status":"OK","data":{"ts":"1671071051876"} }
+73 bytes
+{"cmd":3,"seq":6}
+17 bytes
+{"cmd":3,"seq":6,"code":200,"status":"OK","data":{"ts":"1671071054894"} }
+73 bytes
+{"cmd":3,"seq":7}
+17 bytes
+{"cmd":3,"seq":7,"code":200,"status":"OK","data":{"ts":"1671071057913"} }
+73 bytes
+{"cmd":3,"seq":8}
+17 bytes
+{"cmd":3,"seq":8,"code":200,"status":"OK","data":{"ts":"1671071060927"} }
+73 bytes
+Aborted
+The connection was closed abruptly, without a clean close message.
+
+
+
+

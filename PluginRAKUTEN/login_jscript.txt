@@ -1,0 +1,122 @@
+            PhantomJSDriverService driverService = PhantomJSDriverService.CreateDefaultService();
+            driverService.HideCommandPromptWindow = true;
+            IWebDriver driver = new PhantomJSDriver(driverService);
+
+            try
+            {
+                driver.Url = "https://fx.rakuten-sec.co.jp/web/webMainLogin.action";
+                driver.Navigate();
+                driver.FindElement(By.Id("form-login-id")).SendKeys(id);
+                driver.FindElement(By.Id("form-login-pass")).SendKeys(pass);
+                driver.FindElement(By.Id("login-btn")).Click();
+                Thread.Sleep(5000);
+
+                //driver.Navigate().GoToUrl("https://fx.rakuten-sec.co.jp/web/PIATT/RunSpeed0.html?1.2");
+
+                IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+
+                ICookieJar cook = driver.Manage().Cookies;
+                ReadOnlyCollection<OpenQA.Selenium.Cookie> rcs= cook.AllCookies;
+
+                string url="";
+                foreach (OpenQA.Selenium.Cookie ck in rcs)
+                {
+                    try
+                    {
+                        string u = (ck.Domain[0] == '.') ? ck.Domain.Substring(1):ck.Domain;
+                        url = "https://" + u + ck.Path;
+                        cookies.Add(new Uri(url), new System.Net.Cookie(ck.Name, ck.Value));
+                        Debug.WriteLine("domain=" + url+":"+ck.Name + "=" + ck.Value);
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.WriteLine("x cookie="+url+":" + ck.Name+" "+e.Message);
+                    }
+                    string cn = (demo) ? "FXWSESSION" : "FXWSESSION";
+                    if (ck.Name == cn)
+                    {
+                        logined = true;
+                        log.Debug("Found FXWSESSION:" + ck.Value);
+                    }
+                }
+
+
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create((demo) ? "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key" : "https://fx.rakuten-sec.co.jp/web/get-speed-sso-key");
+                req.Method = "POST";
+                req.Accept = "*/*";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                WebHeaderCollection col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+                req.ContentLength = 0;
+
+                string ssokey = "";
+                HttpWebResponse res = null;
+                using (res = (HttpWebResponse)req.GetResponse())
+                {
+
+                    string text = "";
+                    using (Stream resStream = res.GetResponseStream())
+                    using (var reader = new StreamReader(resStream, Encoding.GetEncoding("UTF-8")))
+                        text += reader.ReadToEnd();
+                    string s = text.Replace("\"", "");
+                    s = s.Replace("}", "");
+                    ssokey = s.Substring(s.IndexOf("ssoKey:") + 7);
+                    /*MatchCollection rg = Regex.Matches(s, ".*ssoKey:([0-9A-Z]*)");
+                    try
+                    {
+                        Match m = rg[1];
+                        ssokey = m.Value;
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.WriteLine("Result matcth Error:" + e.Message);
+                    } */
+
+                }
+
+                req = (HttpWebRequest)WebRequest.Create("https://fx.rakuten-sec.co.jp/api/APIAuthenticateSSOKey?ssokey=" + ssokey);
+                req.Method = "GET";
+                req.ContentType = "application/x-www-form-urlencoded";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36";
+
+                col = req.Headers;
+                col.Add("Accept-Encoding", "gzip, deflate, br");
+                col.Add("Accept-Language", "ja,en-US;q=0.8,en;q=0.6");
+                col.Add("Upgrade-Insecure-Requests", "1");
+                req.Host = "fx.rakuten-sec.co.jp";
+                req.Referer = "https://fx.rakuten-sec.co.jp/web/PIATT/RunRateBoard.html?1495018382293";
+                req.CookieContainer = cookies;
+
+                res = (HttpWebResponse)req.GetResponse();
+                /*string text = "";
+                     using (Stream resStream = res.GetResponseStream())
+                     using (var reader = new StreamReader(resStream, Encoding.GetEncoding("Shift_JIS")))
+                         text += reader.ReadToEnd() + "\r\n";
+                   */
+
+
+
+
+            }
+            catch (Exception e)
+            {
+                log.Debug("Error:" + e.Message);
+                return e.Message;
+            }
+            finally
+            {
+                driver.Quit();
+            }
+            log.Debug("End");
+            if (logined)
+            {
+                heartbeatTimer = new System.Threading.Timer(heartbeatProc, null, 0, 500);
+
+            }
+            return (logined) ? null : "";  

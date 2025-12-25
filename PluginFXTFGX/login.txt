@@ -1,0 +1,335 @@
+METHOD: POST
+URL
+https://my.fxtrade.co.jp/fo-jp-web-api/api/login/auth
+HEADERS
+accept-encoding:
+gzip
+connection:
+Keep-Alive
+content-length:
+711
+content-type:
+application/json
+host:
+my.fxtrade.co.jp
+user-agent:
+okhttp/3.12.1
+
+{
+  "username": "601524",
+  "password": "Amini6BonC",
+  "recaptchaToken": "03AEkXODC75-yD0-7I11rjP4Bfp6LNClz94AHnyGSWfKuuz3Mk7bfjbrnFtryYtKkoJtMhdGVvnke0CE9w5qiWIznvQO-NtcbS9950HycGI87HVaA-__3lRCaIM6ZC9cBp7y7XTWL8X8F14kEyDzw9bivYOGXxDT2JEpv9pw--MW9SOGd13KwfjJ2dNwkpy_jGqCh4SDqXvdvUV3NFaeMg9wZ2XIHLNPZfsRpFd48iJwmiIDQ4OQPqnNSKQg5KLeiqv4Bd2_RU7YXtVk47QCYoZhp37p6cZ7d2f1ERJywBVub-rEarYuHRxRtHM3dezp1qZyblEQzq6F3Rk_tC05yVXFnZd4cx9bmDXU6TWpT-9IWxyDQAsXx-J5JQVgGt5Chbpztt5ceRBsgl0N8E-BKEyKwZ-quQZaau-f1bL3weRMGbWeJRyHfWd1n3kA2Q5gTmjW3d19V94VghGWu59KxkhD7g82fEWLq6LEWb5985AJLtXikr8Etl34BRcvRfHpxPOR4br1whM4ZZtKhI9FOSdg5CIaIQta8rIDoiMUsXGEKlsuDUgLlX4J0",
+  "recaptchaVersion": 3,
+  "autoLogin": true,
+  "platform": "GX_App",
+  "device": "Android"
+}
+*************************
+ "token": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySW5mbyI6eyJjdXN0b21lcklkIjoiOTkxNjU4YjFjYzMwNGJjM2JjZjM5MmVmOTk3NjVjZTYiLCJjdXN0b21lck5vIjoiNjAxNTI0Iiwic2lkIjoiNjEzNjVjOGItYjIxMS00NzRlLThiMzMtMzhjNWEwZjU2MzExIn0sImV4cCI6MTY3MTA4NTIwMywiaWF0IjoxNjcwNDgwNDAzLCJqdGkiOiI2MTM2NWM4Yi1iMjExLTQ3NGUtOGIzMy0zOGM1YTBmNTYzMTEifQ.5qms_QN8sHclPUaVqD_Wkw2rk_lgb3o8XWo3c28b8Ys",
+
+////////////////////////////////////
+
+METHOD: POST
+URL
+https://gx.fxtf.jp/8088/login/authLogin
+HEADERS
+accept-encoding:
+gzip
+client-type:
+android_1.2.14
+connection:
+Keep-Alive
+content-length:
+384
+content-type:
+application/x-www-form-urlencoded
+host:
+gx.fxtf.jp
+user-agent:
+okhttp/3.12.1
+
+appId=1&loginname=601524&
+password=eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySW5mbyI6eyJjdXN0b21lcklkIjoiOTkxNjU4YjFjYzMwNGJjM2JjZjM5MmVmOTk3NjVjZTYiLCJjdXN0b21lck5vIjoiNjAxNTI0Iiwic2lkIjoiNjEzNjVjOGItYjIxMS00NzRlLThiMzMtMzhjNWEwZjU2MzExIn0sImV4cCI6MTY3MTA4NTIwMywiaWF0IjoxNjcwNDgwNDAzLCJqdGkiOiI2MTM2NWM4Yi1iMjExLTQ3NGUtOGIzMy0zOGM1YTBmNTYzMTEifQ.5qms_QN8sHclPUaVqD_Wkw2rk_lgb3o8XWo3c28b8Ys
+&type=1
+*********************************
+"token": "eyJraWQiOiJneC1wcmQtMSIsImFsZyI6IkVkRFNBIn0.eyJhcHAiOiIxIiwic3ViIjoiNjAxNTI0IiwidmVyIjowLCJsaWQiOjM3OTI3LCJpc3MiOiJneC1wcmQtMSIsImV4cCI6MTY3MTA4NTIwNCwiYWNjcyI6W3siYWNjIjoiNjAxNTI0MTAiLCJ0dHkiOiJDRkQiLCJhaWQiOjM4MjU0fSx7ImFjYyI6IjYwMTUyNDEyIiwidHR5IjoiQ0ZEIiwiYWlkIjozODI1NX1dfQ.qGZZt7PWMsiNweMdYpQPzowwibCqlUzmYAY1gWsfeUHXrRUNLQyLjxMUcUvLg5TpN82rwFgFnlzQlVU4hpJrAg"
+  }
+/////////////////////////////////////
+
+METHOD: POST
+URL
+https://gx.fxtf.jp/8000/login?clientType=android:1.2.14
+HEADERS
+accept-encoding:
+gzip
+connection:
+Keep-Alive
+content-length:
+365
+content-type:
+text/plain
+host:
+gx.fxtf.jp
+user-agent:
+okhttp/3.12.1
+
+(login-token)
+eyJraWQiOiJneC1wcmQtMSIsImFsZyI6IkVkRFNBIn0.eyJhcHAiOiIxIiwic3ViIjoiNjAxNTI0IiwidmVyIjowLCJsaWQiOjM3OTI3LCJpc3MiOiJneC1wcmQtMSIsImV4cCI6MTY3MTA4NTIwNCwiYWNjcyI6W3siYWNjIjoiNjAxNTI0MTAiLCJ0dHkiOiJDRkQiLCJhaWQiOjM4MjU0fSx7ImFjYyI6IjYwMTUyNDEyIiwidHR5IjoiQ0ZEIiwiYWlkIjozODI1NX1dfQ.qGZZt7PWMsiNweMdYpQPzowwibCqlUzmYAY1gWsfeUHXrRUNLQyLjxMUcUvLg5TpN82rwFgFnlzQlVU4hpJrAg
++**********************
+{
+  "sid": "f25f764b-f9d5-4f79-bee5-f6858f8a523f",
+  "tickPort": 9001,
+  "tradePort": 8002,
+  "exp": 1671071094,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2MiOiIiLCJhcHAiOiIxIiwiY2x0IjoyLCJjbHYiOiIxLjIuMTQiLCJleHAiOjE2NzEwNzEwOTQsImlwIjoiNjAuMTE3LjE4NC4yMzcsIDEwLjIuMTguODMiLCJpc3MiOiJhY2Nlc3MtbWFzdGVyIiwianRpIjoiZjI1Zjc2NGItZjlkNS00Zjc5LWJlZTUtZjY4NThmOGE1MjNmIiwic3ViIjoiZ3Vlc3QwMDEiLCJ0ZHAiOjgwMDIsInRrcCI6OTAwMX0.vA_3RH3dSUBXNe_8CLPHBGJoo6j0LQz4_-X9oSc-nn0",
+//////
+[Tickport]
+METHOD: GET
+URL
+wss://gx.fxtf.jp/8002/ws
+HEADERS
+accept-encoding:
+gzip
+connection:
+Upgrade
+host:
+gx.fxtf.jp
+origin:
+https://gx.fxtf.jp
+sec-websocket-key:
+4Vo4pxfPzPdKvkyhLwM+Cw==
+sec-websocket-version:
+13
+upgrade:
+websocket
+user-agent:
+okhttp/3.12.1
+////////////////
+METHOD: GET
+URL
+wss://gx.fxtf.jp/9002/ws
+HEADERS
+accept-encoding:
+gzip
+connection:
+Upgrade
+host:
+gx.fxtf.jp
+origin:
+https://gx.fxtf.jp
+sec-websocket-key:
+FtI2zqmkMDSAXM+k3Xob/Q==
+sec-websocket-version:
+13
+upgrade:
+websocket
+user-agent:
+okhttp/3.12.1
+
+1**********
+{
+  "cmd": 3,
+  "seq": 1
+}
+2***********
+{
+  "cmd": 1,
+  "seq": 2,
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2MiOiIiLCJhcHAiOiIxIiwiY2x0IjoyLCJjbHYiOiIxLjIuMTQiLCJleHAiOjE2NzEwNjk4NzEsImlwIjoiNjAuMTE3LjE4NC4yMzcsIDEwLjIuMTguODMiLCJpc3MiOiJhY2Nlc3MtbWFzdGVyIiwianRpIjoiYzg2OWFmOTQtMmZkNi00ZmY1LWE2ODYtOGEwNWFlMjQxYWNkIiwic3ViIjoiNjAxNTI0IiwidGRwIjo4MDAyLCJ0a3AiOjkwMDJ9.uZN2YEJEup-h1Sh3bSQ1_bNnAVr9bCxp6bP8AWFYUB8"
+  }
+}
+<-*********
+{
+  "cmd": 1,
+  "seq": 2,
+  "code": 200,
+  "status": "OK",
+  "data": {
+    "sid": "c869af94-2fd6-4ff5-a686-8a05ae241acd",
+    "sdt": "1671069812954"
+  }
+}
+->********
+
+  "cmd": 501,
+  "seq": 3,
+  "data": {
+    "appId": "1"
+  }
+}
+<-********
+{
+  "cmd": 99,
+  "code": 200,
+  "data": {
+    "cmd": "501",
+    "seq": "3"
+  }
+}
+->********
+{
+  "cmd": 502,
+  "seq": 4,
+  "data": {
+    "appId": "1",
+    "symbolCategoryCode": "COMMODITY"
+  }
+}
+<-*************
+{
+  "cmd": 99,
+  "code": 200,
+  "data": {
+    "cmd": "502",
+    "seq": "4"
+  }
+}
+->************
+{
+  "cmd": 502,
+  "seq": 5,
+  "data": {
+    "appId": "1",
+    "symbolCategoryCode": "CRYPTO"
+  }
+}
+<-*************
+{
+  "cmd": 99,
+  "code": 200,
+  "data": {
+    "cmd": "502",
+    "seq": "5"
+  }
+}
+->**************
+{
+  "cmd": 502,
+  "seq": 6,
+  "data": {
+    "appId": "1",
+    "symbolCategoryCode": "FX"
+  }
+}
+============
+{
+  "cmd": 502,
+  "seq": 6,
+  "code": 200,
+  "status": "OK",
+  "followingMsgs": true,
+  "data": {}
+}
+=======
+{
+  "cmd": 98,
+  "code": 200,
+  "data": {
+    "cmd": "502",
+    "seq": "6"
+  }
+}
+=========
+
+{
+  "cmd": 552,
+  "code": 200,
+  "data": {
+    "id": "2",
+    "appId": "1",
+    "name": "USDJPY",
+    "code": "USDJPY",
+    "num": "1",
+    "symbolCategoryCode": "FX",
+    "point": "-3",
+    "pip": "-2",
+    "baseCurrency": "USD",
+    "profitCurrency": "JPY",
+    "volSizeExponent": "0",
+    "status": "1",
+    "displayPoint": "-3",
+    "tickdt": "2022-12-15",
+    "tickts": "2022-12-15T02:03:32.000Z",
+    "bid": "135452",
+    "ask": "135453",
+    "inSession": "true",
+    "inHoliday": "false",
+    "close": "135480",
+    "closedt": "2022-12-14T00:00:00.000Z",
+    "open": "135460",
+    "high": "135539",
+    "low": "135240"
+  }
+}
+=====
+
+
+<-*************
+{
+  "cmd": 99,
+  "code": 200,
+  "data": {
+    "cmd": "502",
+    "seq": "6"
+  }
+}->**************
+{
+  "cmd": 502,
+  "seq": 7,
+  "data": {
+    "appId": "1",
+    "symbolCategoryCode": "FX_NZD"
+  }
+}
+<-*************
+->**************
+
+<-*************
+->**************
+
+<-*************
+->**************
+//////////
+
+METHOD: POST
+URL
+https://gx.fxtf.jp/8088/report/queryAccount
+https://gx.fxtf.jp/8088/report/getBalance
+https://gx.fxtf.jp/8088/report/getOpenPositionOrders
+https://gx.fxtf.jp/8088/report/getPendingOrders
+HEADERS
+accept-encoding:
+gzip
+connection:
+Keep-Alive
+content-length:
+19
+content-type:
+application/json
+host:
+gx.fxtf.jp
+login-token:
+eyJraWQiOiJneC1wcmQtMSIsImFsZyI6IkVkRFNBIn0.eyJhcHAiOiIxIiwic3ViIjoiNjAxNTI0IiwidmVyIjowLCJsaWQiOjM3OTI3LCJpc3MiOiJneC1wcmQtMSIsImV4cCI6MTY3MTA4NTIwNCwiYWNjcyI6W3siYWNjIjoiNjAxNTI0MTAiLCJ0dHkiOiJDRkQiLCJhaWQiOjM4MjU0fSx7ImFjYyI6IjYwMTUyNDEyIiwidHR5IjoiQ0ZEIiwiYWlkIjozODI1NX1dfQ.qGZZt7PWMsiNweMdYpQPzowwibCqlUzmYAY1gWsfeUHXrRUNLQyLjxMUcUvLg5TpN82rwFgFnlzQlVU4hpJrAg
+user-agent:
+okhttp/3.12.1
+
+{
+  "accountId": 38254
+}
+*****************
+{
+  "code": "ok",
+  "message": "Success",
+  "httpStatus": 200,
+  "result": {
+    "accountId": 38254,
+    "balance": 0,
+    "equity": 0,
+    "margin": 0,
+    "accountUpdateSeq": 0
+  }
+}
+/////////////////////////
+
+
